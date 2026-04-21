@@ -41,7 +41,7 @@
 
 Name:           booth
 Version:        1.1
-Release:        2%{?dist}
+Release:        5%{?dist}
 Summary:        Ticket Manager for Multi-site Clusters
 License:        GPLv2+
 Url:            https://github.com/%{github_owner}/%{name}
@@ -49,6 +49,7 @@ Source0:        https://github.com/%{github_owner}/%{name}/releases/download/v%{
 Patch0:         rhel-specific-0001-config-Add-enable-authfile-option.patch
 Patch1:         RHEL-32613-1-attr-Fix-reading-of-server_reply.patch
 Patch2:         RHEL-32613-2-auth-Check-result-of-gcrypt-gcry_md_get_algo_dlen.patch
+Patch3:         RHEL-133741-0001-transport-Fix-_find_myself-for-kernel-6.9.patch
 
 # direct build process dependencies
 BuildRequires:  autoconf
@@ -297,6 +298,21 @@ VERBOSE=1 make check
 %{_usr}/lib/ocf/resource.d/booth/sharedrsc
 
 %changelog
+* Mon Mar 30 2026 Reid Wahl <nwahl@redhat.com> - 1.1-5
+- Resolves: RHEL-133741
+
+- Bump release version for 9.7.z build
+
+* Wed Mar 18 2026 Reid Wahl <nwahl@redhat.com> - 1.1-4
+- Resolves: RHEL-104412
+
+- Bump release version to fix z-stream build issue
+
+* Wed Dec 04 2025 Reid Wahl <nwahl@redhat.com> - 1.1-3
+- Resolves: RHEL-133741
+
+- transport: Fix _find_myself for kernel 6.9
+
 * Tue Apr 30 2024 Jan Friesse <jfriesse@redhat.com> - 1.1-2
 - Resolves: RHEL-32613
 
